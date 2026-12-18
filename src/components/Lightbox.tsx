@@ -8,6 +8,7 @@ interface LightboxProps {
   onClose: () => void
   onPrev?: () => void
   onNext?: () => void
+  onTagClick: (tag: string) => void
 }
 
 function formatDate(iso: string) {
@@ -25,7 +26,7 @@ function formatDate(iso: string) {
   return `${day} ${month} ${year} ${hh}:${mm} ${tz}`
 }
 
-export default function Lightbox({ post, onClose, onPrev, onNext }: LightboxProps) {
+export default function Lightbox({ post, onClose, onPrev, onNext, onTagClick }: LightboxProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const handleKey = useCallback(
     (e: KeyboardEvent) => {
@@ -131,12 +132,13 @@ export default function Lightbox({ post, onClose, onPrev, onNext }: LightboxProp
         {post.tags && post.tags.length > 0 && (
           <div className="flex flex-wrap gap-2 justify-center">
             {post.tags.map((tag) => (
-              <span
+              <button
                 key={tag}
-                className="text-xs bg-white/10 text-white rounded-full px-3 py-1"
+                onClick={() => onTagClick(tag)}
+                className="text-xs bg-white/10 text-white rounded-full px-3 py-1 hover:bg-white/20 transition-colors"
               >
                 {tag}
-              </span>
+              </button>
             ))}
           </div>
         )}
